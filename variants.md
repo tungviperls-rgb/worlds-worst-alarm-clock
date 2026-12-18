@@ -1,51 +1,65 @@
-# World's Worst Alarm Clock v5 — internal variant competition
+# World's Worst Alarm Clock: Wake the Cat — v6 internal variants
 
-Used before (excluded): v2 clock gives up, white flag, bells stuffed with
-socks, sleeps beside cat; v3 clock removes its own bells and tiptoes away
-hugging them; v4 giant cat sleeps on the clock flattened into a mattress.
+Previous gags (must not repeat): v2 clock surrenders and sleeps beside the cat
+with a white flag; v3 clock removes its own bells and escapes hugging them;
+v4 giant cat sleeps on top of a flattened clock; v5 clock shouts through a
+megaphone while the cat plugs its ears with its tail.
 
-Scoring: Gag = reads in 1 second at thumbnail size; Expr = facial/body
-expression; Comp = composition simplicity/boldness; Draw = feasibility in
-pure-stdlib shapes. Each 0–10, total /40.
+1. **Blanket tug-of-war** — clock leans back with both hands, hauling the
+   blanket off the bed; the sleeping cat grips one corner with a single paw
+   and wins without waking. CHOSEN: reads in one second (taut diagonal
+   blanket = the whole joke), strong opposed poses (straining clock vs serene
+   cat), no props to explain, fills the frame, distinct from all prior gags.
+2. Feather tickle — clock tickles the cat's nose with a huge feather; cat
+   merely wrinkles its nose in sleep. Rejected: sneeze anticipation reads as
+   "about to wake", weakens the failure joke.
+3. Breakfast bribe — clock presents a fish on a tray; cat drools in its sleep
+   but never opens its eyes. Rejected: drool detail too small at thumbnail size.
+4. Bucket of water vs umbrella — clock tips a bucket over the bed; cat sleeps
+   dry under a tiny umbrella. Rejected: umbrella implies the cat prepared,
+   muddies "worst alarm clock" blame.
+5. One-clock band — cymbals, drum and trumpet at once; only the cat's ear
+   twitches. Rejected: instrument clutter, ear twitch invisible small.
+6. Jackhammer nightstand — clock jackhammers the table, objects bounce, cat
+   vibrates but sleeps. Rejected: vibration hard to draw without blur mess.
+7. Curtain ambush — clock yanks curtains open; sunbeam blinds the clock, cat
+   sleeps in the remaining shade. Rejected: gag lands on the clock, cat passive
+   in shadow = low contrast hero.
+8. Army of mini alarms — clock recruits a row of tiny alarm clocks, all of
+   whom fall asleep too. Rejected: echoes v2's surrender-sleep ending.
+9. Snooze paw — cat's paw presses the clock's head button, clock deflates
+   accordion-style with dizzy eyes. Rejected: too close to v4's crushed clock.
+10. Hypnosis pendulum — clock swings a pocket watch; hypnotises itself,
+    spiral eyes, cat untouched. Rejected: spiral eyes + pendulum need a beat
+    to parse; weaker silhouette.
+11. Ice-cube paw — clock puts an ice cube on the cat's paw; cat licks it in
+    its sleep like a treat. Rejected: ice cube too small to read.
+12. Fan blast — industrial fan blows the cat's fur and blanket like a sail;
+    cat sleeps through the gale. Rejected: wind lines + flying objects get noisy.
+13. Ladder whisper — clock climbs a pillow ladder to shout in the cat's ear;
+    an ear-flick knocks the ladder over. Rejected: multi-step story, ear-flick
+    cause-and-effect unclear in one frame.
+14. Dog recruit — clock holds a barking dog toward the cat; cat rolls over.
+    Rejected: third character steals focus from the clock/cat pairing.
+15. Confetti cannon — clock fires confetti and streamers over the bed; cat
+    sleeps under a party hat that landed on it. Rejected: party hat reads as
+    celebration, not failed alarm.
+16. Bed earthquake — clock shakes the whole bed frame; cat surfs the mattress
+    asleep, pillow airborne. Rejected: shaking motion ambiguous in still image.
+17. Vacuum cleaner — clock vacuums loudly beside the bed; cat sleeps on the
+    warm vacuum body. Rejected: vacuum shape competes with clock as hero prop.
+18. Push-up exhaustion — clock does frantic jumping jacks to make noise, ends
+    collapsed panting; cat serene. Rejected: no interaction with the cat,
+    joke needs a before/after.
+19. Sunbeam mirror — clock angles a mirror to bounce sunlight into the cat's
+    face; beam lands on the clock's own face instead. Rejected: light-beam
+    geometry fiddly, similar to variant 7's self-blinding.
+20. Pillow mountain — clock stacks every pillow on the cat to muffle… no, to
+    bury the snooze; cat's tail sticks out, still asleep. Rejected: cat mostly
+    hidden = loses the orange hero.
 
-| # | Concept | Gag | Expr | Comp | Draw | Total |
-|---|---------|-----|------|------|------|-------|
-| 1 | Clock screams through a huge megaphone; cat sleeps on, its own tail wrapped over its ears like earmuffs, sound arcs bouncing off the tail | 10 | 10 | 9 | 9 | **38** |
-| 2 | Tug-of-war: clock leans back hauling the blanket off, feet skidding; cat holds one corner with a single paw, asleep | 9 | 9 | 8 | 7 | 33 |
-| 3 | Clock sprays a water hose; cat drinks the stream like a fountain, eyes closed in bliss | 9 | 8 | 8 | 8 | 33 |
-| 4 | Clock shines a spotlight/headlamp beam; cat wears sunglasses and sleeps in the beam like sunbathing | 8 | 8 | 8 | 8 | 32 |
-| 5 | Clock rings bells wearing a crash helmet; cat uses the vibrating clock as a massage pillow, purring | 7 | 8 | 7 | 7 | 29 |
-| 6 | Clock sets off a pile of smaller alarm clocks as backup; all of them fall asleep in a row, cat untouched | 8 | 7 | 6 | 7 | 28 |
-| 7 | Clock drops a bucket of ice cubes on the cat; cat hugs one cube like a cool pillow | 8 | 8 | 7 | 7 | 30 |
-| 8 | Clock plays a huge drum with both hands; cat's tail taps along in its sleep like it enjoys the beat | 7 | 8 | 7 | 7 | 29 |
-| 9 | Clock pulls a rope tied to the cat's bed; bed tips, cat slides but stays asleep hugging the pillow | 7 | 7 | 6 | 6 | 26 |
-| 10 | Clock waves a giant feather tickling the cat's nose; cat sneezes once in its sleep and rolls over | 7 | 8 | 7 | 8 | 30 |
-| 11 | Clock inflates a paper bag and pops it; the burst bag lands on its own face, cat snores on | 8 | 8 | 7 | 6 | 29 |
-| 12 | Clock holds two frying pans and clangs them; pans bend around its own head, cat asleep | 8 | 9 | 7 | 6 | 30 |
-| 13 | Clock shakes the whole bed frame; cat rides the shaking like a hammock, smiling | 6 | 7 | 6 | 6 | 25 |
-| 14 | Clock lets a mouse run past as bait; cat dreams of the mouse (dream bubble) instead of waking | 7 | 7 | 6 | 6 | 26 |
-| 15 | Clock opens all the curtains and windows at once; sunlight floods in, cat stretches toward the warm patch and sleeps deeper | 6 | 7 | 7 | 8 | 28 |
-| 16 | Clock stacks books and jumps off onto a trampoline beside the cat; cat bounces gently, still asleep | 7 | 8 | 6 | 6 | 27 |
-| 17 | Clock rings while standing on a ladder leaning over the cat; ladder slips, clock hangs from a bell, cat asleep below | 7 | 8 | 6 | 6 | 27 |
-| 18 | Clock blows a giant party horn; the paper coil unrolls and tickles its own nose, cat sleeps through it | 7 | 8 | 7 | 7 | 29 |
-
-## Winner: #1 — Megaphone vs. tail earmuffs
-
-Why it wins internally: the joke is a single cause-and-effect chain readable
-at thumbnail size — huge red megaphone cone + yellow sound arcs on the left,
-serene orange cat on the right, and the tail visibly plugged over the cat's
-ears explains *why* the loudest possible alarm fails. The clock gets a
-maximally strained expression (squeezed-shut eyes, wide shouting mouth,
-sweat drops, ringing bells) against the cat's total calm, which is the
-strongest expression contrast of all 18. Shapes are bold primitives (cone,
-arcs, circles, one thick tail curve) so it stays clean in stdlib drawing.
-
-Why it beats v4: v4's gag (cat flattened the clock into a mattress) is
-static — the defeat already happened and the clock is a passive oval under
-the cat, so at small size it can read as "cat sleeping on a cushion". v5 is
-an active, escalating attempt happening *now*: the clock has upgraded to a
-megaphone and is still losing to a tail. The red megaphone adds a second
-bold focal shape balancing the orange cat, the sound arcs create left→right
-motion, and the tail-earmuffs detail rewards a second look. It also avoids
-repeating v2/v3/v4's "clock already defeated/gone" ending — here the clock
-is trying its hardest and failing, which is the brief's core joke.
+Winner: #1 blanket tug-of-war. Versus v5 (megaphone shout): v5 is a static
+noise gag — clock upright, cat passive. V6 is physical comedy with a clear
+contest, a taut diagonal composition, slipping feet, sweat and gritted teeth
+on the clock against total serenity on the cat; the cat actively wins in its
+sleep with one paw, which is funnier and reads faster at thumbnail size.
