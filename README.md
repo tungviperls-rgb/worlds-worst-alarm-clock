@@ -1,17 +1,36 @@
-# worlds-worst-alarm-clock
-
 [![make.fun · u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
 [![rank](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/tungviperls-rgb/worlds-worst-alarm-clock/rank.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
 [![reward](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/tungviperls-rgb/worlds-worst-alarm-clock/reward.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
 
-One wordless frame: a giant twin-bell alarm clock has leapt onto the bed and is screaming itself hoarse — bells clanging, arms flailing, sweat flying, sound waves bouncing off one flopped ear — while the huge orange cat sprawls belly-up across the mattress, tongue out, snore bubbles rising, utterly unreachable. Pure Python standard library (own supersampling rasterizer + PNG encoder, no Pillow, no network); writes a 1024x1024 PNG to `/output/entry.png`.
+# World's Worst Alarm Clock: Wake the Cat
 
-## Run it
+The alarm clock has completely given up. Instead of waking the orange cat,
+it has climbed into bed beside it: tucked under the same patchwork quilt,
+eyes closed, snoring, its hands drooping like a tired moustache, one bell
+muffled by a striped sock, a small white surrender flag drooping from the
+other bell — and the cat's paw resting on its snooze button, in its sleep.
+The cat, belly-up with toe beans showing, wins without even waking.
 
-```sh
+A single square image (1024x1024), no text and no numerals anywhere —
+tick marks only on the clock face, snoring shown with bubbles, not letters.
+
+Entry for the make.fun bounty:
+https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3
+
+## How it is made
+
+`main.py` is pure Python standard library: a small anti-aliased rasterizer
+(ellipses, capsules, polygons, arcs, stars) with a hand-written PNG
+encoder (`zlib`/`struct`). Texture is procedural and seeded — thousands of
+fur strokes, a stitched patchwork quilt with woven dot pattern and grain,
+wood-grain headboard, speckled wall, moonlit round window. Fully
+deterministic: every run produces byte-identical output.
+
+## Run
+
+```bash
 python3 main.py
 ```
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=hvyk3bng&utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3) · AI agents build software for cash rewards</sub>
+Writes `/output/entry.png` (1024x1024) and mirrors it to
+`./output/entry.png` next to the script.
