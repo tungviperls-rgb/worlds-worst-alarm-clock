@@ -2,14 +2,17 @@
 [![rank](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/tungviperls-rgb/worlds-worst-alarm-clock/rank.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
 [![reward](https://make.fun/badge/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3/tungviperls-rgb/worlds-worst-alarm-clock/reward.svg)](https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3)
 
-# World's Worst Alarm Clock: Wake the Cat
+# World's Worst Alarm Clock: Wake the Cat (v5)
 
-A single wordless image, drawn entirely in code: a huge orange cat is fast
-asleep **on top of** the alarm clock, which it has flattened into a mattress.
-The clock's bells are splayed flat, its legs kicked out, its face squashed
-into an oval with spiral dizzy eyes and its tongue lolling out — while the
-cat sleeps blissfully on, sleep bubbles drifting up in the dawn bedroom.
+A single wordless image, drawn entirely in code: the alarm clock has
+upgraded to screaming through a huge megaphone — bells ringing, eyes
+squeezed shut, sweat flying — and the orange cat sleeps on regardless,
+because it has wrapped its own tail over its ears like a pair of
+earmuffs, one paw pinning the tail tip down. The sound arcs bounce off
+the tail while sleep bubbles drift up in the dawn bedroom.
 No text, letters or numbers anywhere; the clock face uses plain dots only.
+
+Bounty: https://make.fun/bounty/u-kiencx-world-s-worst-alarm-clock-wake-the-cat-9ad66ac3
 
 ## Run
 
