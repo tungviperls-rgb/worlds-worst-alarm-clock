@@ -1,405 +1,355 @@
 #!/usr/bin/env python3
-"""World's Worst Alarm Clock: Wake the Cat (v3).
+"""World's Worst Alarm Clock: Wake the Cat (v4).
 
-Wordless gag: the twin-bell alarm clock has switched sides. It has unscrewed
-its own bells, cradles them in one arm, presses a finger to its lips and
-tiptoes away so the huge orange cat can keep sleeping through the dawn.
+One wordless gag, drawn entirely in code with the Python standard library:
+a huge orange cat is fast asleep ON TOP of the alarm clock, which it has
+flattened into a mattress. Bells splayed, legs kicked out, spiral dizzy
+eyes, tongue out -- the alarm never stood a chance.
 
-Pure stdlib. Draws a deterministic 1024x1024 PNG (entry.png) with a tiny
-software rasterizer: gradients, rotated ellipses, polygons, thick strokes,
-and a seeded speckle texture for a painterly feel. No text, no numerals —
-only tick marks on the clock face.
-
-Output: $MAKEFUN_OUTPUT_DIR/entry.png if set, else /output/entry.png,
-falling back to ./output/entry.png beside this file.
+Deterministic: no randomness, no external assets. Same SHA every run.
+Output: 1024x1024 PNG (entry.png) in $MAKEFUN_OUTPUT_DIR or /output.
 """
 
 import math
 import os
-import random
 import struct
 import zlib
+from pathlib import Path
 
 W = H = 1024
-
-# ---------------------------------------------------------------- palette
-INK = (74, 44, 32)          # warm dark-brown outline
-WALL_TOP = (255, 219, 178)
-WALL_BOT = (252, 183, 138)
-FLOOR = (176, 112, 72)
-FLOOR_DARK = (146, 88, 54)
-RUG = (38, 122, 124)
-RUG_LIGHT = (64, 152, 150)
-TEAL = (34, 128, 134)
-TEAL_LIGHT = (86, 178, 178)
-TEAL_DARK = (22, 94, 102)
-CAT = (246, 148, 62)
-CAT_DARK = (214, 104, 38)
-CAT_CREAM = (255, 233, 199)
-PINK = (244, 150, 156)
-RED = (216, 52, 56)
-RED_DARK = (168, 34, 42)
-FACE = (255, 246, 224)
-GOLD = (250, 190, 64)
-GOLD_DARK = (214, 144, 34)
-WHITE = (255, 255, 255)
-SWEAT = (110, 190, 235)
-SUN = (255, 205, 84)
-
-
-def lerp(a, b, t):
-    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
-
 
 # ---------------------------------------------------------------- canvas
 class Canvas:
     def __init__(self, w, h):
         self.w, self.h = w, h
-        self.buf = bytearray(w * h * 3)
+        self.px = bytearray(w * h * 3)
 
-    def px(self, x, y, color, alpha=1.0):
+    def set(self, x, y, rgb):
         if 0 <= x < self.w and 0 <= y < self.h:
             i = (y * self.w + x) * 3
-            if alpha >= 1.0:
-                self.buf[i:i + 3] = bytes(color)
-            else:
-                for k in range(3):
-                    self.buf[i + k] = int(
-                        self.buf[i + k] * (1 - alpha) + color[k] * alpha)
+            self.px[i:i + 3] = bytes(rgb)
 
-    def vgradient(self, y0, y1, top, bot):
+    def blend(self, x, y, rgb, a):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            i = (y * self.w + x) * 3
+            for k in range(3):
+                self.px[i + k] = int(self.px[i + k] * (1 - a) + rgb[k] * a)
+
+    def rect(self, x0, y0, x1, y1, rgb):
         for y in range(max(0, y0), min(self.h, y1)):
-            c = lerp(top, bot, (y - y0) / max(1, y1 - y0))
-            row = bytes(c) * self.w
-            self.buf[y * self.w * 3:(y + 1) * self.w * 3] = row
+            i = (y * self.w + max(0, x0)) * 3
+            row = bytes(rgb) * (min(self.w, x1) - max(0, x0))
+            self.px[i:i + len(row)] = row
 
-    def ellipse(self, cx, cy, rx, ry, color, rot=0.0, alpha=1.0):
-        r = math.radians(rot)
-        cosr, sinr = math.cos(r), math.sin(r)
-        ext = int(math.hypot(rx, ry)) + 2
-        for y in range(int(cy - ext), int(cy + ext) + 1):
-            for x in range(int(cx - ext), int(cx + ext) + 1):
-                dx, dy = x - cx, y - cy
-                u = dx * cosr + dy * sinr
-                v = -dx * sinr + dy * cosr
-                if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
-                    self.px(x, y, color, alpha)
+    def vgrad(self, x0, y0, x1, y1, top, bottom):
+        for y in range(y0, y1):
+            t = (y - y0) / max(1, y1 - y0)
+            rgb = tuple(int(top[k] + (bottom[k] - top[k]) * t) for k in range(3))
+            self.rect(x0, y, x1, y + 1, rgb)
 
-    def circle(self, cx, cy, r, color, alpha=1.0):
-        self.ellipse(cx, cy, r, r, color, alpha=alpha)
+    def ellipse(self, cx, cy, rx, ry, rgb):
+        for y in range(int(cy - ry), int(cy + ry) + 1):
+            dy = (y - cy) / ry
+            if abs(dy) > 1:
+                continue
+            dx = rx * math.sqrt(1 - dy * dy)
+            self.rect(int(cx - dx), y, int(cx + dx) + 1, y + 1, rgb)
 
-    def poly(self, pts, color, alpha=1.0):
-        xs = [p[0] for p in pts]
-        ys = [p[1] for p in pts]
-        n = len(pts)
-        for y in range(int(min(ys)), int(max(ys)) + 1):
-            for x in range(int(min(xs)), int(max(xs)) + 1):
-                inside = False
-                j = n - 1
-                for i in range(n):
-                    xi, yi = pts[i]
-                    xj, yj = pts[j]
-                    if (yi > y) != (yj > y):
-                        if x < (xj - xi) * (y - yi) / (yj - yi) + xi:
-                            inside = not inside
-                    j = i
-                if inside:
-                    self.px(x, y, color, alpha)
+    def circle(self, cx, cy, r, rgb):
+        self.ellipse(cx, cy, r, r, rgb)
 
-    def thick_line(self, x0, y0, x1, y1, width, color, alpha=1.0):
-        dist = math.hypot(x1 - x0, y1 - y0)
-        steps = max(1, int(dist / 2))
-        for s in range(steps + 1):
-            t = s / steps
-            self.circle(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t,
-                        width / 2, color, alpha)
-
-    def polyline(self, pts, width, color, alpha=1.0):
-        for a, b in zip(pts, pts[1:]):
-            self.thick_line(a[0], a[1], b[0], b[1], width, color, alpha)
-
-    def arc(self, cx, cy, rx, ry, a0, a1, width, color, alpha=1.0):
-        steps = max(8, int(abs(a1 - a0) * max(rx, ry) / 3))
-        pts = []
+    def ring(self, cx, cy, rx, ry, width, rgb, a0=0.0, a1=math.tau):
+        steps = max(24, int(max(rx, ry) * 2.2))
         for s in range(steps + 1):
             a = a0 + (a1 - a0) * s / steps
-            pts.append((cx + rx * math.cos(a), cy + ry * math.sin(a)))
-        self.polyline(pts, width, color, alpha)
+            self.circle(cx + rx * math.cos(a), cy + ry * math.sin(a),
+                        width / 2, rgb)
 
-    def ellipse_outline(self, cx, cy, rx, ry, width, color, rot=0.0,
-                        alpha=1.0):
-        r = math.radians(rot)
+    def polygon(self, pts, rgb):
+        ys = [p[1] for p in pts]
+        for y in range(int(min(ys)), int(max(ys)) + 1):
+            xs = []
+            n = len(pts)
+            for i in range(n):
+                x1, y1 = pts[i]
+                x2, y2 = pts[(i + 1) % n]
+                if (y1 <= y < y2) or (y2 <= y < y1):
+                    xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+            xs.sort()
+            for j in range(0, len(xs) - 1, 2):
+                self.rect(int(xs[j]), y, int(xs[j + 1]) + 1, y + 1, rgb)
+
+    def line(self, x1, y1, x2, y2, width, rgb):
+        steps = max(2, int(math.hypot(x2 - x1, y2 - y1) * 1.5))
+        for s in range(steps + 1):
+            t = s / steps
+            self.circle(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, width / 2, rgb)
+
+    def curve(self, pts, width, rgb):
+        """Smooth polyline through pts (Catmull-Rom), stamped as circles."""
+        p = [pts[0]] + list(pts) + [pts[-1]]
+        for i in range(len(p) - 3):
+            for s in range(41):
+                t = s / 40
+                t2, t3 = t * t, t * t * t
+                xy = []
+                for k in range(2):
+                    xy.append(0.5 * ((2 * p[i + 1][k])
+                                     + (-p[i][k] + p[i + 2][k]) * t
+                                     + (2 * p[i][k] - 5 * p[i + 1][k]
+                                        + 4 * p[i + 2][k] - p[i + 3][k]) * t2
+                                     + (-p[i][k] + 3 * p[i + 1][k]
+                                        - 3 * p[i + 2][k] + p[i + 3][k]) * t3))
+                self.circle(xy[0], xy[1], width / 2, rgb)
+
+    def spiral(self, cx, cy, rmax, width, rgb):
+        steps = 140
+        for s in range(steps + 1):
+            t = s / steps
+            a = t * math.tau * 2.2
+            r = rmax * t
+            self.circle(cx + r * math.cos(a), cy + r * math.sin(a),
+                        width / 2, rgb)
+
+    def star(self, cx, cy, r, rgb):
         pts = []
-        for s in range(73):
-            a = 2 * math.pi * s / 72
-            u, v = rx * math.cos(a), ry * math.sin(a)
-            pts.append((cx + u * math.cos(r) - v * math.sin(r),
-                        cy + u * math.sin(r) + v * math.cos(r)))
-        self.polyline(pts, width, color, alpha)
+        for i in range(8):
+            a = i * math.pi / 4 - math.pi / 2
+            rr = r if i % 2 == 0 else r * 0.38
+            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+        self.polygon(pts, rgb)
 
-    def rounded_rect(self, x0, y0, x1, y1, rad, color, alpha=1.0):
-        for y in range(int(y0), int(y1) + 1):
-            for x in range(int(x0), int(x1) + 1):
-                dx = max(x0 + rad - x, 0, x - (x1 - rad))
-                dy = max(y0 + rad - y, 0, y - (y1 - rad))
-                if dx * dx + dy * dy <= rad * rad:
-                    self.px(x, y, color, alpha)
+    def rounded_rect(self, x0, y0, x1, y1, r, rgb):
+        self.rect(x0 + r, y0, x1 - r, y1, rgb)
+        self.rect(x0, y0 + r, x1, y1 - r, rgb)
+        for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r),
+                       (x0 + r, y1 - r), (x1 - r, y1 - r)):
+            self.circle(cx, cy, r, rgb)
 
 
-def outlined_ellipse(cv, cx, cy, rx, ry, color, rot=0.0, ow=7):
-    cv.ellipse(cx, cy, rx + ow, ry + ow, INK, rot)
-    cv.ellipse(cx, cy, rx, ry, color, rot)
-
-
-def outlined_circle(cv, cx, cy, r, color, ow=7):
-    cv.circle(cx, cy, r + ow, INK)
-    cv.circle(cx, cy, r, color)
-
-
-# ---------------------------------------------------------------- scene
-def draw_room(cv):
-    cv.vgradient(0, 812, WALL_TOP, WALL_BOT)
-    # dawn window, top right behind the cat
-    cv.rounded_rect(598, 52, 958, 452, 46, INK)
-    cv.rounded_rect(614, 68, 942, 436, 38, (255, 196, 128))
-    for y in range(68, 437):                      # sunrise gradient in glass
-        t = (y - 68) / 368
-        c = lerp((255, 226, 160), (255, 158, 104), t)
-        for x in range(614, 943):
-            dx = max(614 + 38 - x, 0, x - (942 - 38))
-            dy = max(68 + 38 - y, 0, y - (436 - 38))
-            if dx * dx + dy * dy <= 38 * 38:
-                cv.px(x, y, c)
-    cv.circle(778, 330, 74, SUN)                  # rising sun
-    cv.circle(778, 330, 74, (255, 224, 130), alpha=0.55)
-    # hills, clipped to the window glass so they never spill onto the wall
-    for hx, hy, hrx, hry, hc in ((668, 452, 190, 62, (226, 128, 92)),
-                                 (905, 458, 185, 70, (206, 108, 82))):
-        for yy in range(68, 437):
-            for xx in range(614, 943):
-                if ((xx - hx) / hrx) ** 2 + ((yy - hy) / hry) ** 2 <= 1.0:
-                    cv.px(xx, yy, hc)
-    cv.thick_line(778, 68, 778, 436, 12, INK)       # mullions
-    cv.thick_line(614, 252, 942, 252, 12, INK)
-    # short, wide curtains tied back at the top corners
-    for x0, flip in ((584, 1), (972, -1)):
-        pts = [(x0, 40), (x0 + 118 * flip, 40), (x0 + 96 * flip, 190),
-               (x0 + 112 * flip, 330), (x0 + 30 * flip, 330),
-               (x0 + 44 * flip, 190)]
-        cv.poly(pts, TEAL_DARK)
-        cv.poly([(x + 10 * flip, y) for x, y in pts], TEAL)
-        cv.thick_line(x0 + 34 * flip, 322, x0 + 106 * flip, 322, 12, GOLD)
-    # floor + planks
-    cv.vgradient(812, H, FLOOR, FLOOR_DARK)
-    for i, y in enumerate(range(812, H, 52)):
-        cv.thick_line(0, y, W, y, 4, FLOOR_DARK, alpha=0.7)
-    for x in range(60, W, 210):
-        cv.thick_line(x, 812, x - 46, H, 4, FLOOR_DARK, alpha=0.45)
-    cv.thick_line(0, 812, W, 812, 7, INK)
-    # rug
-    outlined_ellipse(cv, 545, 902, 478, 104, RUG, ow=6)
-    cv.ellipse_outline(545, 902, 410, 80, 9, RUG_LIGHT)
-    cv.ellipse_outline(545, 902, 320, 56, 7, RUG_LIGHT, alpha=0.8)
-
-
-def draw_cat(cv):
-    # cushion the cat sleeps on
-    cv.ellipse(730, 852, 330, 88, INK, alpha=0.25)          # soft shadow
-    outlined_ellipse(cv, 730, 822, 322, 96, TEAL, ow=7)
-    cv.ellipse(730, 806, 286, 74, TEAL_LIGHT)
-    cv.ellipse(730, 800, 240, 56, (112, 196, 194))
-    for x in range(470, 1000, 88):                          # cushion buttons
-        cv.circle(x, 838, 8, TEAL_DARK, alpha=0.8)
-    # tail curling around the front of the cushion
-    tail = [(985, 700), (1010, 790), (950, 858), (830, 884), (700, 880),
-            (612, 856)]
-    cv.polyline(tail, 58, INK)
-    cv.polyline(tail, 44, CAT)
-    for p in ((1002, 756), (972, 830), (882, 874), (762, 882)):
-        cv.circle(p[0], p[1], 21, CAT_DARK, alpha=0.85)
-    cv.circle(612, 856, 22, CAT_CREAM)                      # tail tip
-    # body, sprawled sideways, belly toward viewer
-    outlined_ellipse(cv, 778, 692, 262, 172, CAT, rot=-7, ow=8)
-    cv.ellipse(772, 726, 172, 106, CAT_CREAM, rot=-7)       # belly
-    for cx, cy, a0, a1 in ((930, 640, -1.2, 0.5), (962, 700, -1.0, 0.7),
-                           (905, 585, -1.4, 0.2)):         # back stripes
-        cv.arc(cx, cy, 58, 74, a0, a1, 17, CAT_DARK, alpha=0.9)
-    # hind paw sticking out
-    outlined_ellipse(cv, 948, 796, 74, 40, CAT, rot=18, ow=6)
-    cv.ellipse(982, 812, 34, 22, CAT_CREAM, rot=18)
-    for dx in (-16, 4, 24):
-        cv.thick_line(972 + dx, 796, 978 + dx, 818, 5, INK)
-    # head
-    for pts, inner in ((((492, 512), (520, 402), (592, 478)),
-                        ((516, 496), (532, 436), (570, 478))),
-                       (((706, 478), (712, 398), (642, 500)),
-                        ((688, 478), (690, 434), (656, 488)))):
-        cv.poly([(x, y) for x, y in pts], INK)
-        cv.poly([(x + (4 if x < 600 else -4), y + 8) for x, y in pts], CAT)
-        cv.poly(inner, PINK)
-    outlined_circle(cv, 600, 598, 152, CAT, ow=8)
-    cv.ellipse(600, 668, 104, 66, CAT_CREAM)                # muzzle/chin
-    for dx in (-38, 0, 38):                                 # forehead stripes
-        cv.thick_line(600 + dx, 462, 600 + dx, 502, 13, CAT_DARK)
-    # blissfully closed eyes (happy downward arcs)
-    cv.arc(536, 588, 34, 26, math.radians(15), math.radians(165), 10, INK)
-    cv.arc(664, 588, 34, 26, math.radians(15), math.radians(165), 10, INK)
-    cv.ellipse(600, 642, 17, 12, PINK)                      # nose
-    cv.arc(584, 652, 17, 14, math.radians(10), math.radians(160), 6, INK)
-    cv.arc(617, 652, 17, 14, math.radians(20), math.radians(170), 6, INK)
-    cv.ellipse(492, 648, 30, 17, PINK, alpha=0.55)          # blush
-    cv.ellipse(708, 648, 30, 17, PINK, alpha=0.55)
-    for sx, ex, y0, y1 in ((512, 420, 632, 618), (514, 424, 656, 662),
-                           (688, 780, 632, 618), (686, 776, 656, 662)):
-        cv.thick_line(sx, y0, ex, y1, 5, INK, alpha=0.75)   # whiskers
-    # front paw draped over the cushion edge, limp with sleep
-    outlined_ellipse(cv, 540, 772, 96, 44, CAT, rot=32, ow=7)
-    cv.ellipse(486, 812, 40, 30, CAT_CREAM, rot=32)
-    for dx in (-18, 2, 22):
-        cv.thick_line(470 + dx, 792, 462 + dx, 820, 5, INK)
-
-
-def draw_bell(cv, cx, cy, s=1.0, tilt=0):
-    """One detached golden alarm bell, cradled in the clock's arm."""
-    cv.ellipse(cx, cy, 56 * s + 6, 48 * s + 6, INK, rot=tilt)
-    cv.ellipse(cx, cy, 56 * s, 48 * s, GOLD, rot=tilt)
-    cv.ellipse(cx - 16 * s, cy - 16 * s, 26 * s, 18 * s,
-               (255, 224, 140), rot=tilt)                   # highlight
-    cv.ellipse(cx, cy + 38 * s, 58 * s, 15 * s, GOLD_DARK, rot=tilt)
-    cv.ellipse_outline(cx, cy + 38 * s, 58 * s, 15 * s, 5, INK, rot=tilt)
-    cv.circle(cx, cy + 56 * s, 11 * s, RED_DARK)            # clapper
-    cv.circle(cx, cy - 50 * s, 10 * s, GOLD_DARK)           # top knob
-
-
-def draw_clock(cv):
-    cx, cy, r = 298, 548, 166
-    cv.ellipse(cx, 872, 190, 34, INK, alpha=0.25)           # soft shadow
-    # tiptoe legs: one planted on tiptoe, one raised mid-step
-    cv.polyline([(248, 688), (228, 792), (214, 842)], 26, INK)
-    cv.polyline([(248, 688), (228, 792), (214, 842)], 15, RED_DARK)
-    cv.polyline([(360, 688), (428, 766), (452, 812)], 26, INK)
-    cv.polyline([(360, 688), (428, 766), (452, 812)], 15, RED_DARK)
-    outlined_ellipse(cv, 196, 856, 52, 24, INK, rot=-14, ow=0)   # planted shoe
-    outlined_ellipse(cv, 466, 826, 50, 23, INK, rot=38, ow=0)    # raised shoe
-    cv.arc(452, 852, 58, 30, math.radians(200), math.radians(330),
-           6, INK, alpha=0.55)                              # step motion arc
-    cv.arc(452, 852, 82, 44, math.radians(205), math.radians(325),
-           6, INK, alpha=0.35)
-    # empty bell mounts: bare springs where the bells used to be
-    for mx in (208, 388):
-        spring = [(mx, 404), (mx - 14, 382), (mx + 14, 364), (mx - 12, 346),
-                  (mx + 6, 330)]
-        cv.polyline(spring, 9, INK)
-        cv.circle(mx + 6, 326, 11, GOLD_DARK)
-        cv.circle(mx + 6, 326, 11, INK, alpha=0.0)
-    cv.arc(cx, cy - r + 6, 118, 66, math.radians(200), math.radians(340),
-           14, INK)                                         # handle remnant arc
-    # body + face
-    outlined_circle(cv, cx, cy, r, RED, ow=8)
-    cv.circle(cx - 52, cy - 62, 92, (232, 88, 88), alpha=0.8)
-    outlined_circle(cv, cx, cy, 136, FACE, ow=6)
-    for k in range(12):                                     # tick marks only
-        a = 2 * math.pi * k / 12
-        big = k % 3 == 0
-        r0 = 104 if big else 114
-        cv.thick_line(cx + r0 * math.sin(a), cy - r0 * math.cos(a),
-                      cx + 126 * math.sin(a), cy - 126 * math.cos(a),
-                      11 if big else 7, INK)
-    # anxious eyes glancing back at the cat (to the right)
-    for ex in (252, 344):
-        outlined_ellipse(cv, ex, cy - 66, 27, 34, WHITE, ow=5)
-        cv.circle(ex + 13, cy - 56, 11, INK)                # pupils look right
-        cv.circle(ex + 17, cy - 60, 4, WHITE)
-        cv.arc(ex, cy - 108, 30, 16, math.radians(200),
-               math.radians(330), 8, INK)                   # worried brows
-    # clock hands: nearly seven, dawn, time it should have rung
-    cv.thick_line(cx, cy + 6, cx, cy - 88, 13, INK)
-    cv.thick_line(cx, cy + 6, cx - 58, cy + 52, 15, INK)
-    outlined_circle(cv, cx, cy + 6, 13, GOLD, ow=4)
-    # small round mouth, about to be hushed
-    outlined_ellipse(cv, cx, cy + 94, 17, 21, (120, 40, 44), ow=5)
-    # arm cradling the two detached bells against its side
-    draw_bell(cv, 138, 676, 1.0, tilt=-12)
-    draw_bell(cv, 226, 724, 0.92, tilt=10)
-    arm = [(168, 606), (104, 676), (118, 756), (216, 788), (300, 772)]
-    cv.polyline(arm, 34, INK)
-    cv.polyline(arm, 21, RED)
-    outlined_circle(cv, 306, 770, 25, WHITE, ow=5)          # glove hand
-    # other arm: finger pressed to lips — "shhh"
-    arm2 = [(442, 624), (500, 690), (452, 736), (372, 700), (338, 652)]
-    cv.polyline(arm2, 34, INK)
-    cv.polyline(arm2, 21, RED)
-    outlined_circle(cv, 330, 648, 27, WHITE, ow=5)          # glove at mouth
-    cv.thick_line(318, 640, 306, 592, 15, INK)              # raised finger
-    cv.thick_line(318, 640, 306, 592, 9, WHITE)
-    # nervous sweat drops flying off
-    for sx, sy, s in ((118, 452, 1.0), (486, 448, 0.9), (92, 548, 0.75),
-                      (512, 540, 0.7)):
-        cv.poly([(sx, sy - 30 * s), (sx - 15 * s, sy + 12 * s),
-                 (sx + 15 * s, sy + 12 * s)], SWEAT)
-        cv.ellipse(sx, sy + 12 * s, 16 * s, 15 * s, SWEAT)
-        cv.circle(sx - 5 * s, sy + 6 * s, 5 * s, WHITE, alpha=0.85)
-
-
-def draw():
-    cv = Canvas(W, H)
-    draw_room(cv)
-    draw_cat(cv)
-    draw_clock(cv)
-    # painterly speckle, seeded for determinism
-    rng = random.Random(20261218)
-    for _ in range(14000):
-        x, y = rng.randrange(W), rng.randrange(H)
-        tone = rng.choice(((255, 255, 255), (90, 50, 30), (255, 220, 180)))
-        cv.px(x, y, tone, alpha=rng.uniform(0.04, 0.13))
-        if rng.random() < 0.4:
-            cv.px(x + 1, y, tone, alpha=0.06)
-    return cv
-
-
-# ---------------------------------------------------------------- PNG out
-def write_png(canvas, path):
+def save_png(canvas, path):
     raw = bytearray()
     stride = canvas.w * 3
     for y in range(canvas.h):
         raw.append(0)
-        raw += canvas.buf[y * stride:(y + 1) * stride]
+        raw += canvas.px[y * stride:(y + 1) * stride]
 
     def chunk(tag, data):
-        return (struct.pack(">I", len(data)) + tag + data
-                + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF))
+        c = struct.pack(">I", len(data)) + tag + data
+        return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
     png = (b"\x89PNG\r\n\x1a\n"
            + chunk(b"IHDR", struct.pack(">IIBBBBB", canvas.w, canvas.h,
                                          8, 2, 0, 0, 0))
-           + chunk(b"IDAT", zlib.compress(bytes(raw), 6))
+           + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
            + chunk(b"IEND", b""))
-    with open(path, "wb") as f:
-        f.write(png)
-    return len(png)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png)
+    os.chmod(path, 0o644)
+    return path
+
+
+# ---------------------------------------------------------------- palette
+INK = (43, 34, 52)
+WALL_TOP, WALL_BOT = (38, 52, 92), (74, 74, 120)
+FLOOR, FLOOR_D = (122, 82, 58), (100, 66, 46)
+CREAM = (255, 243, 214)
+TEAL, TEAL_D = (24, 150, 150), (15, 105, 112)
+RED, RED_D = (228, 72, 66), (178, 44, 48)
+ORANGE, ORANGE_D, ORANGE_L = (245, 146, 52), (214, 104, 30), (255, 196, 110)
+PINK = (248, 150, 160)
+GOLD = (255, 205, 84)
+
+
+def draw():
+    c = Canvas(W, H)
+
+    # ---- room: dawn bedroom -------------------------------------------
+    c.vgrad(0, 0, W, 800, WALL_TOP, WALL_BOT)
+    c.rect(0, 800, W, H, FLOOR)
+    for i, y in enumerate(range(800, H, 56)):          # floor boards
+        c.rect(0, y, W, y + 5, FLOOR_D)
+        c.rect((i * 263) % W, y, (i * 263) % W + 5, y + 56, FLOOR_D)
+    c.rect(0, 786, W, 806, (56, 44, 78))               # skirting
+
+    # window with sunrise (right), curtains
+    c.rounded_rect(636, 64, 956, 404, 26, (52, 40, 74))
+    c.vgrad(656, 84, 936, 384, (255, 176, 92), (255, 224, 150))
+    c.circle(796, 330, 92, (255, 214, 96))             # rising sun
+    c.circle(796, 330, 74, (255, 232, 140))
+    c.ellipse(712, 150, 62, 24, (255, 240, 210))       # clouds
+    c.ellipse(884, 116, 54, 20, (255, 240, 210))
+    c.polygon([(656, 384), (760, 300), (856, 384)], (196, 110, 92))  # hills
+    c.polygon([(800, 384), (896, 316), (936, 384)], (168, 92, 84))
+    c.rect(788, 84, 804, 384, (52, 40, 74))            # frame cross
+    c.rect(656, 226, 936, 242, (52, 40, 74))
+    for x0 in (612, 932):                              # curtains
+        c.polygon([(x0, 44), (x0 + 66, 44), (x0 + 46, 430),
+                   (x0 + 8, 430)], (150, 62, 96))
+        for k in range(3):
+            c.line(x0 + 16 + k * 18, 60, x0 + 14 + k * 14, 414, 7,
+                   (122, 46, 78))
+    c.rect(600, 36, 992, 54, (52, 40, 74))             # curtain rod
+    c.circle(600, 45, 15, GOLD)
+    c.circle(992, 45, 15, GOLD)
+
+    # picture frame with crescent moon (left wall, no text)
+    c.rounded_rect(76, 92, 300, 316, 14, (52, 40, 74))
+    c.rect(94, 110, 282, 298, (30, 40, 84))
+    c.circle(196, 196, 58, GOLD)
+    c.circle(226, 178, 50, (30, 40, 84))
+    for sx, sy, sr in ((126, 142, 13), (256, 262, 11), (130, 268, 9)):
+        c.star(sx, sy, sr, CREAM)
+
+    # shelf with plant + tiny spare clock silhouette
+    c.rect(84, 438, 330, 456, (84, 58, 44))
+    c.polygon([(132, 438), (196, 438), (186, 392), (142, 392)], RED)
+    for a in (-0.9, -0.45, 0.0, 0.45, 0.9):
+        c.line(164, 396, 164 + 58 * math.sin(a), 396 - 62 * math.cos(a),
+               11, (64, 160, 96))
+        c.circle(164 + 62 * math.sin(a), 392 - 66 * math.cos(a), 15,
+                 (84, 186, 112))
+    c.circle(268, 402, 34, TEAL)
+    c.circle(268, 402, 26, CREAM)
+    c.line(268, 402, 268, 384, 6, INK)
+    c.line(268, 402, 282, 408, 6, INK)
+    c.circle(240, 366, 13, RED)
+    c.circle(296, 366, 13, RED)
+
+    # rug
+    c.ellipse(512, 884, 452, 118, (150, 62, 96))
+    c.ellipse(512, 884, 398, 96, (178, 84, 116))
+    c.ellipse(512, 884, 330, 74, (204, 116, 140))
+    for a in range(0, 360, 30):
+        c.circle(512 + 364 * math.cos(math.radians(a)),
+                 884 + 85 * math.sin(math.radians(a)), 9, CREAM)
+
+    # slippers + yarn ball on the floor
+    for cx in (128, 224):
+        c.ellipse(cx, 952, 58, 26, TEAL)
+        c.ellipse(cx - 16, 938, 34, 22, TEAL_D)
+        c.circle(cx - 44, 930, 15, CREAM)
+    c.circle(906, 940, 42, (120, 92, 200))
+    for a in (0.3, 1.2, 2.1, 3.0):
+        c.ring(906, 940, 40, 16, 6, (92, 66, 168), a, a + 2.4)
+    c.curve([(872, 968), (800, 986), (736, 962), (676, 982)], 7,
+            (120, 92, 200))
+
+    # ---- the flattened alarm clock (the mattress) ----------------------
+    # splayed legs first (behind body)
+    c.line(300, 800, 196, 896, 26, TEAL_D)
+    c.line(724, 800, 828, 896, 26, TEAL_D)
+    c.ellipse(186, 904, 42, 18, INK)
+    c.ellipse(838, 904, 42, 18, INK)
+    # squashed bells, flopped flat and splayed wide at both sides so the
+    # twin-bell alarm silhouette reads instantly, even at thumbnail size
+    for cx, flip in ((122, -1), (902, 1)):
+        c.line(cx - flip * 74, 676, cx, 622, 22, INK)      # bent stem
+        c.ellipse(cx, 626, 118, 72, RED)
+        c.ellipse(cx, 612, 118, 62, (240, 96, 88))
+        c.ellipse(cx + flip * 40, 644, 66, 36, RED_D)      # bell mouth
+        c.ellipse(cx + flip * 40, 644, 46, 23, (120, 30, 40))
+        c.circle(cx - flip * 58, 582, 15, (255, 190, 170))  # highlight
+        c.line(cx + flip * 40, 656, cx + flip * 52, 700, 9, INK)
+        c.circle(cx + flip * 54, 710, 17, GOLD)            # dangling clapper
+        c.ring(cx + flip * 54, 710, 17, 17, 6, (214, 160, 52))
+    # bent hammer poking out behind the cat, left
+    c.line(252, 612, 206, 540, 14, INK)
+    c.circle(200, 532, 24, GOLD)
+    c.circle(200, 532, 24, GOLD)
+    c.ring(200, 532, 24, 24, 7, (214, 160, 52))
+    # squashed body: wide oval rim + cream face
+    c.ellipse(512, 706, 378, 142, TEAL_D)
+    c.ellipse(512, 694, 378, 142, TEAL)
+    c.ellipse(512, 698, 332, 116, CREAM)
+    c.ellipse(512, 712, 332, 102, (255, 238, 196))
+    # face dots (plain dots only -- no numbers)
+    for a_deg in range(0, 360, 30):
+        a = math.radians(a_deg)
+        c.circle(512 + 296 * math.cos(a), 698 + 96 * math.sin(a),
+                 11 if a_deg % 90 == 0 else 7, INK)
+    # squashed hands, drooping
+    c.line(512, 716, 420, 762, 15, INK)
+    c.line(512, 716, 612, 750, 11, RED)
+    c.circle(512, 716, 17, INK)
+    # dizzy spiral eyes + wavy mouth + tongue (visible lower face)
+    c.spiral(408, 756, 30, 8, INK)
+    c.spiral(616, 756, 30, 8, INK)
+    c.curve([(462, 792), (492, 778), (522, 792), (552, 778)], 9, INK)
+    c.ellipse(528, 806, 24, 30, PINK)                  # tongue lolling out
+    c.line(528, 790, 528, 822, 5, (222, 110, 128))
+    # strain / squash marks at the rim
+    for sx, sy in ((176, 726), (848, 726), (232, 782), (792, 782)):
+        c.star(sx, sy, 20, GOLD)
+
+    # ---- the cat, asleep on top ----------------------------------------
+    # tail curling round the right bell
+    c.curve([(792, 560), (896, 560), (928, 650), (884, 724), (812, 720)],
+            52, ORANGE)
+    c.curve([(792, 560), (896, 560), (928, 650), (884, 724), (812, 720)],
+            52, ORANGE)
+    for tx, ty in ((902, 596), (918, 656), (882, 712)):
+        c.circle(tx, ty, 27, ORANGE_D)
+    c.circle(812, 720, 27, ORANGE_L)                   # tail tip
+    # body: one huge blissful loaf
+    c.ellipse(512, 548, 352, 196, ORANGE)
+    c.ellipse(512, 516, 352, 180, (250, 160, 66))
+    c.ellipse(540, 600, 250, 118, ORANGE_L)            # belly glow
+    # back stripes
+    for sx, sy, ln in ((430, 392, 66), (540, 374, 74), (650, 392, 66),
+                       (742, 448, 56)):
+        c.curve([(sx, sy), (sx + 8, sy + ln // 2), (sx, sy + ln)], 20,
+                ORANGE_D)
+    # hind paw draped over the front rim of the clock
+    c.ellipse(688, 688, 76, 44, ORANGE)
+    for k in range(3):
+        c.line(724 + k * 20, 700, 724 + k * 20, 722, 6, ORANGE_D)
+    c.ellipse(712, 714, 15, 11, PINK)                  # toe beans
+    c.ellipse(742, 714, 15, 11, PINK)
+    # head resting on the left, cheek squished on the clock
+    c.polygon([(212, 452), (238, 332), (330, 404)], ORANGE)   # ears
+    c.polygon([(392, 380), (478, 306), (486, 430)], ORANGE)
+    c.polygon([(238, 428), (254, 366), (306, 406)], PINK)
+    c.polygon([(414, 392), (462, 344), (468, 416)], PINK)
+    c.circle(348, 500, 158, ORANGE)
+    c.ellipse(348, 540, 140, 116, (250, 160, 66))
+    c.ellipse(320, 584, 96, 62, ORANGE_L)              # muzzle / cheek
+    for sx in (292, 348, 404):                         # forehead stripes
+        c.curve([(sx, 368), (sx, 402), (sx, 428)], 15, ORANGE_D)
+    # blissfully closed eye, nose, smile
+    c.ring(282, 500, 40, 30, 11, INK, math.radians(15), math.radians(165))
+    c.polygon([(352, 548), (388, 548), (370, 570)], (232, 96, 110))
+    c.curve([(370, 570), (370, 588), (344, 600), (322, 590)], 8, INK)
+    c.curve([(370, 570), (370, 588), (396, 600), (418, 590)], 8, INK)
+    c.ellipse(238, 572, 34, 20, (250, 170, 130))       # blush
+    for wy, tilt in ((556, -14), (580, 0), (604, 14)):  # whiskers
+        c.line(268, wy, 158, wy + tilt, 6, CREAM)
+        c.line(452, wy, 548, wy + tilt, 6, CREAM)
+    # front paw tucked under the chin
+    c.ellipse(420, 664, 82, 42, ORANGE)
+    for k in range(3):
+        c.line(452 + k * 22, 676, 452 + k * 22, 698, 6, ORANGE_D)
+
+    # sleep bubbles drifting from the nose (no letters, just bubbles)
+    for bx, by, br in ((452, 520, 16), (502, 472, 24), (566, 410, 34),
+                       (646, 336, 46)):
+        c.ring(bx, by, br, br, 7, (196, 226, 255))
+        c.circle(bx - br // 3, by - br // 3, max(4, br // 5), (235, 246, 255))
+    # little dream stars
+    for sx, sy, sr in ((120, 560, 18), (700, 210, 16), (560, 150, 13)):
+        c.star(sx, sy, sr, GOLD)
+
+    return c
 
 
 def main():
-    canvas = draw()
-    targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(os.path.join(env_dir, "entry.png"))
-    else:
-        targets.append("/output/entry.png")
-    targets.append(os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "output", "entry.png"))
-    written = []
-    for path in targets:
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            written.append((path, write_png(canvas, path)))
-        except OSError:
-            pass
-    for path, size in written:
-        print(f"wrote {path} ({size} bytes, {W}x{H})")
-    if not written:
-        raise SystemExit("could not write entry.png anywhere")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        out_dir = Path(__file__).resolve().parent / "output"
+    path = save_png(draw(), out_dir / "entry.png")
+    print(f"wrote {path} ({path.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

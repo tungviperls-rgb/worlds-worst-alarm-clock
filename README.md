@@ -4,21 +4,20 @@
 
 # World's Worst Alarm Clock: Wake the Cat
 
-The alarm clock has switched sides. Instead of ringing at dawn, it has
-unscrewed its own bells, cradles them in one arm, presses a finger to its
-lips, and tiptoes away — glancing back nervously, sweat flying — so the
-huge orange cat can keep sleeping. The empty bell springs on top of the
-clock are the evidence: this alarm will never make a sound again.
-
-One wordless 1024x1024 PNG, drawn entirely in code (Python standard library
-only, no external assets). The render is deterministic: every run produces
-the identical file.
+A single wordless image, drawn entirely in code: a huge orange cat is fast
+asleep **on top of** the alarm clock, which it has flattened into a mattress.
+The clock's bells are splayed flat, its legs kicked out, its face squashed
+into an oval with spiral dizzy eyes and its tongue lolling out — while the
+cat sleeps blissfully on, sleep bubbles drifting up in the dawn bedroom.
+No text, letters or numbers anywhere; the clock face uses plain dots only.
 
 ## Run
 
-```bash
+```sh
 python3 main.py
 ```
 
-Writes `entry.png` to `$MAKEFUN_OUTPUT_DIR` if set, otherwise `/output`,
-with a fallback to `./output/` beside `main.py`.
+Writes `entry.png` (1024×1024 PNG, well under 1 MiB) to
+`$MAKEFUN_OUTPUT_DIR`, or `/output` if that variable is not set.
+Python 3 standard library only — no external assets, fully deterministic:
+the same SHA-256 on every run.

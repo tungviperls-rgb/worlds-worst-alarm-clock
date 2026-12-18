@@ -1,96 +1,42 @@
-# World's Worst Alarm Clock: Wake the Cat — v3 internal variants
+# World's Worst Alarm Clock: Wake the Cat — v4 internal competition
 
-Brief: one wordless funny image; the world's most useless alarm clock tries
-(and fails) to wake a sound-asleep orange cat. Gag must read at thumbnail
-size in one second. Pairwise image judge.
+Judging lens: pairwise image judge, thumbnail-first. Score = instant gag read (0-5)
++ novelty vs v1/v2/v3 (0-5) + expressive poses (0-5) + clean composition (0-5).
+No text/letters/numbers anywhere. v1 = generic ringing (0.521). v2 = clock gave up,
+slept beside cat, white flag, sock-muffled bells, paw on snooze. v3 = clock unscrewed
+its own bells, cradles them, tiptoes away shushing at dawn.
 
-History to beat:
-- v1: red clock screaming/jumping beside a belly-up cat — #2548/5782, 0.521.
-  The clock was still trying; flat rendering.
-- v2 (currently competing): clock gave up and sleeps with the cat under a
-  blanket, white flag, bells muffled with socks, cat paw on snooze,
-  painterly texture. Passive surrender gag.
-- v3 must NOT repeat: clock sleeping with cat / white flag / sock-muffled
-  bells (v2), nor clock screaming at the cat (v1).
+| # | Concept | Read | Novel | Express | Clean | Total |
+|---|---------|------|-------|---------|-------|-------|
+| 1 | **Cat asleep ON TOP of the flattened, squashed clock — the alarm is now a mattress.** Clock face squashed to an oval under the cat's belly, bells splayed flat, legs kicked out, spiral dizzy eyes, tongue out; huge orange cat curled on top, blissful, tail wrapped round a bell. | 5 | 5 | 5 | 5 | **20** |
+| 2 | Clock ringing inside a sealed glass jar, pounding the glass, cat asleep outside with ear against jar like a seashell. | 5 | 4 | 4 | 4 | 17 |
+| 3 | Clock underwater in a fishbowl, bubbling silently, goldfish covering ears, cat asleep on the bowl lid. | 4 | 5 | 4 | 3 | 16 |
+| 4 | Clock's bells stuffed with tiny pillows it desperately holds in place, feathers flying, cat unmoved. | 4 | 3 | 4 | 3 | 14 |
+| 5 | Clock using a megaphone the wrong way round, shouting into its own face, cat asleep behind it. | 4 | 4 | 4 | 3 | 15 |
+| 6 | Clock exhausted on a treadmill of snooze buttons, cat asleep on the finish line. | 3 | 4 | 3 | 2 | 12 |
+| 7 | Clock tied itself in its own power cord like a mummy, muffled, cat using cord as yarn pillow. | 3 | 4 | 3 | 3 | 13 |
+| 8 | Clock ringing at full blast inside a soundproof recording booth, cat asleep on the mixing desk. | 3 | 4 | 3 | 2 | 12 |
+| 9 | Clock holding two cymbals, arms too short to clash them, straining, cat asleep between them. | 4 | 4 | 4 | 3 | 15 |
+| 10 | Clock buried under a mountain of blankets the cat piled on it, only one bell poking out, cat asleep on top of the pile. | 4 | 3 | 3 | 4 | 14 |
+| 11 | Clock's hammer arm fallen off; clock tickling cat's nose with a feather instead, cat sneezes in sleep and rolls over. | 4 | 4 | 4 | 3 | 15 |
+| 12 | Clock ringing inside a fridge, door cracked, cold mist, cat asleep on warm rug outside. | 3 | 4 | 3 | 3 | 13 |
+| 13 | Clock wearing earmuffs itself because its own ringing hurts, cat wearing matching pair, both asleep. | 3 | 2 | 4 | 4 | 13 |
+| 14 | Clock launched its bells like rockets; bells orbiting the sleeping cat's head as a mobile. | 3 | 5 | 3 | 2 | 13 |
+| 15 | Clock doing jumping jacks / aerobics to stay awake, cat asleep using clock's shadow as shade. | 3 | 4 | 4 | 3 | 14 |
+| 16 | Clock ringing into a huge traffic cone / funnel pointed at its own bells, cat asleep in the wide end. | 4 | 4 | 3 | 3 | 14 |
+| 17 | Cat asleep inside the clock's open round face like a cat bed, clock hands bent around it like blanket, clock face peeking over the rim in despair. | 5 | 4 | 4 | 4 | 17 |
+| 18 | Clock shrunk tiny and ringing on cat's nose; cat cross-eyed asleep, one paw about to flick it. | 4 | 4 | 5 | 3 | 16 |
 
-## The 14+ competing concepts
+## Winner: #1 — the alarm clock as a mattress
 
-1. **The clock sneaks away carrying its own bells** — twin-bell clock
-   tiptoeing off, bells detached and cradled in one arm, finger pressed to
-   its lips ("shhh"), sweat drops, eyes glancing back at the huge sleeping
-   cat. It is actively protecting the cat's sleep. ← WINNER
-2. **Butler clock** — clock in an apron tiptoeing in with a breakfast tray
-   (fish + milk) for the sleeping cat. Sweet, but reads as "room service",
-   not specifically a failed alarm; tray items shrink at thumbnail size.
-3. **Clock as fan servant** — exhausted clock fanning the cat with a big
-   leaf, tongue out. Motion is hard to read in a still; leaf could read as
-   a plant; overlaps v2's "clock serves/surrenders" passivity.
-4. **Cat sleeps ON the flattened clock** — giant cat sprawled across a
-   squashed clock face used as a round bed, bells flattened. Strong
-   silhouette, but close to "clock as pillow/bed" and to v2's sleeping-
-   together idea; clock's expression gets buried under the cat.
-5. **Clock reads a bedtime story** — clock with glasses holding an open
-   book beside the sleeping cat. Cozy but the "alarm" failure is implicit;
-   book + glasses are small details at thumbnail size.
-6. **Clock holds an umbrella / sunshade over the cat** — dawn sunbeam
-   blocked by the clock shading the cat. Needs the sunbeam explained;
-   umbrella reads as rain gear, confusing indoors.
-7. **Cat trained the clock: clock sits and begs like a dog** — clock on
-   hind legs, front "paws" up, cat asleep with a treat jar beside it.
-   Funny role reversal, but "begging" pose on a round clock body is hard
-   to draw readably; cat asleep weakens the "trainer" story.
-8. **Clock exhausted after night shift, cat fresh** — clock slumped with
-   eye bags and coffee while the cat stretches awake and bright. Violates
-   the brief's sleeping cat; coffee cup is a small prop.
-9. **Clock ringing inside a soundproof fishbowl / glass dome** — cat
-   asleep outside the dome. The dome explains silence, but it is a
-   container gag, not a character gag; glass is hard to render wordlessly.
-10. **Clock buried under the cat's blanket mountain** — only clock feet
-    and one bell poke out from under blankets, cat asleep on top. Clock
-    mostly hidden = weak second character; close to v2's blanket scene.
-11. **Clock tiptoes with bells wrapped in a pillow** — similar sneak gag
-    but bells hidden in a pillow; less clear than carrying the bells
-    visibly, and pillow echoes v2's bedding.
-12. **Clock wearing earmuffs on the cat** — clock gently putting earmuffs
-    on the sleeping cat so its own ring won't disturb. Tender, but
-    earmuffs on a cat head are fiddly and the action is subtle.
-13. **Clock as cat's hammock** — cat sleeping in a hammock strung between
-    the clock's two bells. Clever silhouette, but engineering is unclear
-    at thumbnail size and the clock becomes furniture again (cf. #4).
-14. **Clock dials down its own volume / unplugs itself** — clock pulling
-    its own plug / turning a giant volume knob to zero. Needs symbols;
-    a knob with no numbers is ambiguous, and twin-bell clocks have no plug.
-15. **Clock tiptoeing out the door with a suitcase** — clock quitting its
-    job, suitcase in hand, glancing back at the cat. Readable, but the
-    suitcase replaces the bells as the key prop; carrying its own bells
-    (#1) ties the gag directly to "alarm".
-16. **Cat's paw dream-bubble of a fish, clock drooling** — dream bubble
-    adds a third element and splits focus; bubbles can read as speech.
-
-## Why #1 wins
-
-- **New mechanism, not a remix:** v1 = clock tries and fails loudly;
-  v2 = clock surrenders and sleeps. #1 = clock has switched sides — it
-  removes its own bells and sneaks away so the cat can keep sleeping.
-  The alarm is not defeated; it has defected.
-- **Reads in one second at thumbnail:** big orange sleeping cat on the
-  right; red round clock on the left in an unmistakable tiptoe pose,
-  golden bells visibly detached in its arm, finger to lips, eyes looking
-  back. Three big shapes, no small props, no text.
-- **Two expressive characters interacting:** the cat is blissfully asleep
-  (closed curved eyes, draped paw, belly up on its cushion); the clock is
-  anxious and guilty (sweat drops, raised heel, hunched tilt away, glance
-  back). The emotion contrast carries the joke without words.
-- **The bells are the joke's evidence:** empty spring mounts on top of the
-  clock + bells cradled like a baby show exactly why this alarm will never
-  ring — clearer than v2's socks and flag, which need decoding.
-- **Composition:** dawn window behind the cat says "morning, time to wake"
-  without numbers; clock tilted away from the cat creates a leftward
-  escape vector; warm painterly texture keeps v2's rendering upgrade.
-
-Losers mostly fail on one of: repeats v2's passive surrender/furniture
-idea (#3, #4, #10, #13), needs small props or symbols to decode (#2, #5,
-#8, #12, #14), hides or weakens one character (#9, #10), breaks the
-sleeping-cat brief (#8), or swaps the alarm-specific prop for a generic
-one (#15). #11 is the runner-up but hiding the bells wastes the clearest
-visual evidence.
+Why it beats v2/v3: v2 (surrender/sleeping beside) and v3 (tiptoeing away) are
+*quiet, polite* gags — the clock's defeat is behavioural and needs a second look to
+parse (flag, socks, cradled bells). #1 is *physical* slapstick: the cat has literally
+flattened the alarm by sleeping on it. The cause-and-effect reads in one glance at
+thumbnail size — giant blissful cat, squashed clock peeking out on all four sides
+(splayed bells, kicked-out legs, oval face, spiral eyes, tongue out). It is also a
+genuinely new mechanism: not ringing, not surrendering, not escaping — being used as
+furniture. Big simple shapes (one huge orange mass vs. one flattened teal/red clock)
+keep the composition clean while the bedroom details (dawn window, rug, slippers,
+sleep bubbles) reward a closer look. No text, letters or numbers; clock face uses
+plain dots and hands only.
