@@ -1,65 +1,76 @@
-# World's Worst Alarm Clock: Wake the Cat — v6 internal variants
+# World's Worst Alarm Clock: Wake the Cat — v7 internal variants
 
-Previous gags (must not repeat): v2 clock surrenders and sleeps beside the cat
-with a white flag; v3 clock removes its own bells and escapes hugging them;
-v4 giant cat sleeps on top of a flattened clock; v5 clock shouts through a
-megaphone while the cat plugs its ears with its tail.
+Previous gags (must not repeat): v1–v2 clock gives up, white flag, sleeps
+beside the cat with a sock-muffled bell and the cat's paw on snooze; v3 clock
+removes its own bells and tiptoes away hugging them; v4 giant cat sleeps on a
+flattened clock; v5 clock shouts through a megaphone while the cat plugs its
+ears (tail/earmuffs); v6 blanket tug-of-war, cat wins with one sleeping paw.
+Round 1: v1 finished #2548/5782, score 0.521 — a merely cute sleeping scene is
+not enough; v7 needs a bigger, instantly readable escalation.
 
-1. **Blanket tug-of-war** — clock leans back with both hands, hauling the
-   blanket off the bed; the sleeping cat grips one corner with a single paw
-   and wins without waking. CHOSEN: reads in one second (taut diagonal
-   blanket = the whole joke), strong opposed poses (straining clock vs serene
-   cat), no props to explain, fills the frame, distinct from all prior gags.
-2. Feather tickle — clock tickles the cat's nose with a huge feather; cat
-   merely wrinkles its nose in sleep. Rejected: sneeze anticipation reads as
-   "about to wake", weakens the failure joke.
-3. Breakfast bribe — clock presents a fish on a tray; cat drools in its sleep
-   but never opens its eyes. Rejected: drool detail too small at thumbnail size.
-4. Bucket of water vs umbrella — clock tips a bucket over the bed; cat sleeps
-   dry under a tiny umbrella. Rejected: umbrella implies the cat prepared,
-   muddies "worst alarm clock" blame.
-5. One-clock band — cymbals, drum and trumpet at once; only the cat's ear
-   twitches. Rejected: instrument clutter, ear twitch invisible small.
-6. Jackhammer nightstand — clock jackhammers the table, objects bounce, cat
-   vibrates but sleeps. Rejected: vibration hard to draw without blur mess.
-7. Curtain ambush — clock yanks curtains open; sunbeam blinds the clock, cat
-   sleeps in the remaining shade. Rejected: gag lands on the clock, cat passive
-   in shadow = low contrast hero.
-8. Army of mini alarms — clock recruits a row of tiny alarm clocks, all of
-   whom fall asleep too. Rejected: echoes v2's surrender-sleep ending.
-9. Snooze paw — cat's paw presses the clock's head button, clock deflates
-   accordion-style with dizzy eyes. Rejected: too close to v4's crushed clock.
-10. Hypnosis pendulum — clock swings a pocket watch; hypnotises itself,
-    spiral eyes, cat untouched. Rejected: spiral eyes + pendulum need a beat
-    to parse; weaker silhouette.
-11. Ice-cube paw — clock puts an ice cube on the cat's paw; cat licks it in
-    its sleep like a treat. Rejected: ice cube too small to read.
-12. Fan blast — industrial fan blows the cat's fur and blanket like a sail;
-    cat sleeps through the gale. Rejected: wind lines + flying objects get noisy.
-13. Ladder whisper — clock climbs a pillow ladder to shout in the cat's ear;
-    an ear-flick knocks the ladder over. Rejected: multi-step story, ear-flick
-    cause-and-effect unclear in one frame.
-14. Dog recruit — clock holds a barking dog toward the cat; cat rolls over.
-    Rejected: third character steals focus from the clock/cat pairing.
-15. Confetti cannon — clock fires confetti and streamers over the bed; cat
-    sleeps under a party hat that landed on it. Rejected: party hat reads as
-    celebration, not failed alarm.
-16. Bed earthquake — clock shakes the whole bed frame; cat surfs the mattress
-    asleep, pillow airborne. Rejected: shaking motion ambiguous in still image.
-17. Vacuum cleaner — clock vacuums loudly beside the bed; cat sleeps on the
-    warm vacuum body. Rejected: vacuum shape competes with clock as hero prop.
-18. Push-up exhaustion — clock does frantic jumping jacks to make noise, ends
-    collapsed panting; cat serene. Rejected: no interaction with the cat,
-    joke needs a before/after.
-19. Sunbeam mirror — clock angles a mirror to bounce sunlight into the cat's
-    face; beam lands on the clock's own face instead. Rejected: light-beam
-    geometry fiddly, similar to variant 7's self-blinding.
-20. Pillow mountain — clock stacks every pillow on the cat to muffle… no, to
-    bury the snooze; cat's tail sticks out, still asleep. Rejected: cat mostly
-    hidden = loses the orange hero.
+Scoring used for every concept: one-second read at thumbnail size, novelty
+versus v1–v6, silhouette strength, expression contrast (straining clock vs
+serene cat), and whether it can be drawn cleanly with no text or numerals.
 
-Winner: #1 blanket tug-of-war. Versus v5 (megaphone shout): v5 is a static
-noise gag — clock upright, cat passive. V6 is physical comedy with a clear
-contest, a taut diagonal composition, slipping feet, sweat and gritted teeth
-on the clock against total serenity on the cat; the cat actively wins in its
-sleep with one paw, which is funnier and reads faster at thumbnail size.
+1. **Crane lift** — ringing has failed, so the little alarm clock has hired a
+   construction crane and is winching the cat's whole bed into the air,
+   hauling the control lever with both hands, feet braced, sweat flying. The
+   orange cat dangles high above the floor, curled on its pillow, tail and
+   one paw hanging over the edge, sleep bubbles rising, utterly unbothered.
+   CHOSEN: the escalation is the joke and it reads in one glance — tiny
+   straining clock below, huge serene cat floating above, one strong diagonal
+   crane jib. Nothing like v1–v6 (no surrender, no noise prop, no blanket,
+   no crushed clock), the cat stays the big orange hero, and the height makes
+   the failure absurd: even being lifted out of bed does not wake it.
+2. Rooster costume — clock wears a comb, beak and tail feathers and crows at
+   the dawn window; cat sleeps on. Rejected: clever (natural alarm) but the
+   costume muddies the clock silhouette at thumbnail size.
+3. Fishing bait — clock dangles a fish on a rod over the cat's nose and hooks
+   its own bell instead. Rejected: fish and hook are small details; the
+   self-hook punchline needs a second look.
+4. Forklift pillow — clock drives a forklift under the pillow and lifts.
+   Rejected: same "lift the bed" family as #1 but a boxier, weaker silhouette
+   and the clock hides inside a vehicle.
+5. Rocket bed — clock straps a rocket to the bed frame, match in hand, cat
+   asleep. Rejected: reads as endangering the cat; the explosion is a
+   before/after joke, not a failure visible in one frame.
+6. Air-mattress ceiling — clock pumps an air mattress until the cat floats to
+   the ceiling, still asleep. Rejected: floating cat is funny but the pump
+   and hose clutter the lower frame and the cause is less instant than a crane.
+7. Burrito roll — clock tries to roll the cat up in its blanket with a
+   rolling pin. Rejected: blanket handling echoes v6's tug-of-war.
+8. Indoor rain cloud — clock summons a storm cloud; rain falls only on the
+   clock while the cat sleeps dry. Rejected: weather magic needs explaining,
+   and the wet-clock gag steals focus from the cat.
+9. Magic levitation — clock in a magician's hat waves a wand; the cat
+   levitates asleep. Rejected: if the trick works, the clock looks competent;
+   the failure is unclear.
+10. Catapult bells — clock builds a catapult to fling its own bells at the
+    bed. Rejected: echoes v3's removed bells, and a projectile mid-flight
+    reads as an attack, not an alarm.
+11. Parachute drop — clock parachutes onto the bed and bounces off the cat's
+    belly. Rejected: bounce needs motion blur; a still frame looks like the
+    clock is just sitting on the cat.
+12. Sleep-eating trail — clock lays a trail of fish leading away from the
+    bed; the cat eats them in its sleep without moving. Rejected: a trail of
+    small fish is invisible at thumbnail size.
+13. Elevator bed — clock lowers the bed through a trapdoor on a scissor lift.
+    Rejected: trapdoor mechanics are fiddly to draw and the cat sinks out of
+    the hero position instead of rising into it.
+14. Watermelon pillow swap — clock swaps the pillow for a cold watermelon;
+    the cat hugs it happily in sleep. Rejected: swap is a before/after story;
+    one frame just shows a cat hugging a melon.
+15. Scuba flood — clock floods the room and swims up to ring beside the
+    floating bed. Rejected: underwater palette dulls the orange hero and the
+    flood reads as a disaster scene, not an alarm failure.
+16. Mousetrap alarm — clock sets a giant mousetrap with cheese beside the
+    bed, waiting for the snap; the cat sleeps through the set-up. Rejected:
+    the snap has not happened yet, so the frame has no payoff.
+
+Winner: #1 crane lift. Against the other fifteen it is the only concept that
+is simultaneously a new category (industrial escalation, not noise, surrender,
+escape, crushing or blanket), a single-glance story (small clock winching a
+whole bed skyward), and a strong composition (diagonal jib, dangling tilted
+bed, cat elevated as the calm orange hero, clock straining below). It also
+fixes v1's weakness directly: instead of another cute sleeping scene, the
+absurdity is visible before any detail is.
